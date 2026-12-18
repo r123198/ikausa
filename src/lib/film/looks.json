@@ -16,16 +16,17 @@
       "desc": "Warm, punchy colour with green-tinted shadows and grain, like a drugstore film camera.",
       "body": "#1c1c1e",
       "stripe": "#3f7d4f",
-      "vignette": 0.35,
-      "grain": 0.06,
+      "vignette": 0.4,
+      "grain": 0.04,
       "grade": {
-        "warmth": 0.9,
-        "tint": 0.2,
-        "contrast": 1.18,
-        "saturation": 1.12,
-        "fade": 0.04,
-        "shadowTint": [-0.02, 0.035, 0.0],
-        "highlightTint": [0.045, 0.02, -0.04]
+        "exposure": 0.06,
+        "warmth": 0.35,
+        "tint": 0.15,
+        "contrast": 1.2,
+        "saturation": 1.15,
+        "fade": 0.05,
+        "shadowTint": [-0.025, 0.03, 0.015],
+        "highlightTint": [0.035, 0.025, -0.02]
       }
     },
     {
