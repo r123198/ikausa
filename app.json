@@ -50,14 +50,14 @@
         "expo-media-library",
         {
           "savePhotosPermission": "Ikausa saves exported roll photos to your library.",
-          "isAccessMediaLocationEnabled": false
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": []
         }
       ],
       [
         "expo-image-picker",
         {
           "photosPermission": "Ikausa lets you pick a cover photo for your roll.",
-          "cameraPermission": false,
           "microphonePermission": false
         }
       ],

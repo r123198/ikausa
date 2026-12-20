@@ -9,11 +9,12 @@ import { supabase } from '@/lib/supabase';
 const BUNDLED_GCASH_QR_PATH = '/gcash-qr.jpg';
 
 /**
- * Public URL of the GCash "Receive money" QR image. The web falls back to the bundled one,
- * so GCash never silently disappears when the env var is missing from a deploy.
+ * Public URL of the GCash "Receive money" QR image. Web only: the app stores require their own
+ * billing in native builds, so it's null there even when the env var is set. The web falls back
+ * to the bundled one, so GCash never silently disappears when the env var is missing from a deploy.
  */
 export const GCASH_QR_URL =
-  process.env.EXPO_PUBLIC_GCASH_QR_URL || (Platform.OS === 'web' ? BUNDLED_GCASH_QR_PATH : null);
+  Platform.OS === 'web' ? process.env.EXPO_PUBLIC_GCASH_QR_URL || BUNDLED_GCASH_QR_PATH : null;
 /** Name shown under the QR, so hosts can check who they are paying. */
 export const GCASH_ACCOUNT_NAME = process.env.EXPO_PUBLIC_GCASH_ACCOUNT_NAME ?? 'ikausa';
 

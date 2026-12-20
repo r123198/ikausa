@@ -96,16 +96,21 @@ It deletes photos 7 days after a roll's export window closes, and uploads that w
 ## 4. RevenueCat (paid passes)
 
 1. In App Store Connect and Google Play Console, create these **consumable** in-app products:
-   - Roll plans (guests × shots per person):
+   - Roll plans, priced by participants. Every plan includes up to 25 shots each; unlimited shots
+     is a flat ₱699 add-on, sold as its own product because each purchase is one pass:
 
-     | Product | Guests | Shots each |
-     |---|---|---|
-     | `ikausa_pass_party_36` | 25 | 36 |
-     | `ikausa_pass_party` | 25 | unlimited |
-     | `ikausa_pass_big_day_36` | 100 | 36 |
-     | `ikausa_pass_big_day` | 100 | unlimited |
-     | `ikausa_pass_unlimited_36` | unlimited | 36 |
-     | `ikausa_pass_unlimited` | unlimited | unlimited |
+     | Participants | Product | Price | With unlimited shots | Price |
+     |---|---|---|---|---|
+     | 5 | none (free) | Free | `ikausa_pass_5_unlimited` | ₱699 |
+     | 10 | `ikausa_pass_10` | ₱119 | `ikausa_pass_10_unlimited` | ₱818 |
+     | 25 | `ikausa_pass_25` | ₱309 | `ikausa_pass_25_unlimited` | ₱1,008 |
+     | 50 | `ikausa_pass_50` | ₱949 | `ikausa_pass_50_unlimited` | ₱1,648 |
+     | 100 | `ikausa_pass_100` | ₱1,899 | `ikausa_pass_100_unlimited` | ₱2,598 |
+     | 150 | `ikausa_pass_150` | ₱3,179 | `ikausa_pass_150_unlimited` | ₱3,878 |
+     | 200 | `ikausa_pass_200` | ₱4,449 | `ikausa_pass_200_unlimited` | ₱5,148 |
+
+   The older `ikausa_pass_party*`, `ikausa_pass_big_day*` and `ikausa_pass_unlimited*` products are
+   retired. Don't create them, and stop selling them if they exist.
 
    Ids must match `passes.revenuecat_product_id` / `shot_packs.revenuecat_product_id`; edit the tables
    to change the catalog. Keep `passes.sort` in price order: the app picks the first plan that covers

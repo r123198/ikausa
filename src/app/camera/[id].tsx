@@ -10,6 +10,7 @@ import { FilmCounter } from '@/components/film-counter';
 import { Icon } from '@/components/icon';
 import { InviteSheet } from '@/components/invite-sheet';
 import { PhotoViewer } from '@/components/photo-viewer';
+import { ShutterButton } from '@/components/shutter-button';
 import { Button } from '@/components/ui/button';
 import { ZoomPills } from '@/components/zoom-pills';
 import { ErrorState, LoadingState } from '@/components/ui/screen-state';
@@ -223,19 +224,7 @@ export default function CameraScreen() {
             />
           </View>
 
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Take photo"
-            accessibilityState={{ disabled: !canShoot, busy: isSaving }}
-            disabled={!canShoot}
-            style={({ pressed }) => [
-              styles.shutter,
-              !canShoot && styles.disabled,
-              pressed && styles.shutterPressed,
-            ]}
-            onPress={handleShutter}>
-            {isSaving ? <ActivityIndicator color={C.black} /> : <View style={styles.shutterInner} />}
-          </Pressable>
+          <ShutterButton disabled={!canShoot} isSaving={isSaving} onPress={handleShutter} />
 
           <View style={[styles.side, styles.sideRight]}>
             <Pressable
@@ -329,16 +318,4 @@ const styles = StyleSheet.create({
   },
   side: { flex: 1, alignItems: 'flex-start' },
   sideRight: { alignItems: 'flex-end' },
-  shutter: {
-    width: 82,
-    height: 82,
-    borderRadius: 41,
-    borderWidth: 4,
-    borderColor: 'rgba(255,255,255,0.35)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 5,
-  },
-  shutterPressed: { transform: [{ scale: 0.94 }] },
-  shutterInner: { width: '100%', height: '100%', borderRadius: 40, backgroundColor: C.white },
 });
